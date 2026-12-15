@@ -5,7 +5,10 @@ Covers the full ML workflow: data loading, EDA, train/test split, training, eval
  
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rishPhoneix/house-price-predictor/blob/main/task1_ml_linear_regression.ipynb)
  
-**Live demo:** _add the Streamlit link here after deploying_
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://house-price-predictor-w6dhp3vvgpkzpfsx7ztpxd.streamlit.app/)
+ 
+**Live demo:** https://house-price-predictor-w6dhp3vvgpkzpfsx7ztpxd.streamlit.app/
+_(Free-tier apps sleep after inactivity. If it asks, click "Yes, get this app back up" and wait a moment.)_
  
 ## Dataset
 California Housing (built into scikit-learn, `fetch_california_housing`): 20,640 block groups, 8 numeric features.
@@ -77,6 +80,10 @@ streamlit run app.py
 python predict.py --MedInc 8.3 --HouseAge 41 --AveRooms 6.9 --AveBedrms 1.0 \
                   --Population 322 --AveOccup 2.5 --Latitude 37.88 --Longitude -122.23
 ```
+ 
+## Deployment
+The web app is deployed on Streamlit Community Cloud from this repository (branch `main`, main file `app.py`, Python 3.12).
+`scikit-learn` is pinned to `1.6.1` in `requirements.txt` to match the version the saved model was trained with, since a pickled model can break across versions.
  
 ## Limitations
 - Linear regression cannot capture non-linear effects such as location, so it underfits; errors are larger for expensive areas.
