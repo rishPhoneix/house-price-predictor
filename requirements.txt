@@ -1,6 +1,5 @@
-streamlit
+streamlit==1.68.0
 pandas
 numpy
-# Pin to the version you trained the model with (run `pip show scikit-learn` where you ran the notebook), e.g.:
-# scikit-learn==1.x.y
 scikit-learn==1.6.1
+plotly>=6.0
