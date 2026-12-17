@@ -1,0 +1,9 @@
+.git
+.github
+__pycache__
+.pytest_cache
+tests
+*.ipynb
+docs
+figures
+task1_report.pdf
