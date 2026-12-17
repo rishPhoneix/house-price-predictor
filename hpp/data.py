@@ -36,4 +36,4 @@ def make_standin(n: int = 6000, seed: int = 0) -> pd.DataFrame:
     df = pd.DataFrame({"MedInc": med_inc, "HouseAge": age, "AveRooms": rooms, "AveBedrms": bedrooms,
                        "Population": population, "AveOccup": occup, "Latitude": lat, "Longitude": lon,
                        TARGET: value})
-    return dfhpp/data.py
+    return df
