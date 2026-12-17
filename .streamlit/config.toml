@@ -1,0 +1,10 @@
+[server]
+headless = true
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+# Primary colour has about 6.8:1 contrast on white, above the 4.5:1 WCAG AA minimum for text.
+primaryColor = "#0B5CAD"
