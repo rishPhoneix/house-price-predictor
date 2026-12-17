@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Run tests (app, API, library) with coverage
+        run: pytest -q --cov=hpp --cov-report=term-missing
+      - name: Check the app starts and answers its health check
+        env:
+          HPP_AUTO_TRAIN: "0"
+        run: |
+          python train.py --standin --out /tmp/ci_model
+          HPP_MODEL_DIR=/tmp/ci_model streamlit run app.py --server.port 8501 --server.headless true &
+          for i in $(seq 1 30); do curl -sf http://localhost:8501/_stcore/health && exit 0; sleep 1; done
+          echo "app did not start" && exit 1
